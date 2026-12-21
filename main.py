@@ -46,6 +46,9 @@ def check(line):
     assert line.endswith(".")
     assert len(line) <= int(GATE * 0.6), "humor: under 60% of gate"
     assert 25 <= len(TITLE) <= 45
+    # Authenticity guard: a real dad text carries one concrete
+    # family detail, not a floating punchline.
+    assert "mother" in line and "tire" in line
 
 
 def main():
